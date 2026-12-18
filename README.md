@@ -1,10 +1,12 @@
 # Online Bookstore on Kubernetes
 
-**SSED AI316B, Set A**  
-Mohd Saif, university roll number 2400291520154  
+**SSED AI316B, Set A**
+
+Mohd Saif, university roll number 2400291520154
+
 KIET Group of Institutions
 
-[Student fork](https://github.com/MohdSaif2884/SSED-ESE-Set-A) · [Assignment](docs/assignment.md) · [Evidence](evidence/)  
+[Student fork](https://github.com/MohdSaif2884/SSED-ESE-Set-A) / [Pull request #2](https://github.com/atindeRR/SSED-ESE-Set-A/pull/2) / [Assignment](docs/assignment.md) / [Evidence](evidence/)
 
 The React catalogue and Express API use the same PostgreSQL database for both questions. The live test returned two books, accepted a browser order with HTTP 201 and retained that order when the database Pod was replaced. Prometheus scraped three targets. Grafana monitored the application and evaluated a controlled 5xx test.
 
@@ -105,8 +107,10 @@ Get-Content -Raw scripts/traffic.js | kubectl exec -i -n bookstore deploy/backen
 Get-Content -Raw scripts/traffic.js | kubectl exec -i -n bookstore deploy/backend -- node - 330 normal
 ```
 
-The first run sends one HTTP 503 for every two successful catalogue requests via Pod loopback. The test route rejects non-loopback calls and Nginx blocks it. Observe [Pending](evidence/20-alert-pending.png), [Firing](evidence/21-alert-firing.png), then Normal as the errors leave the five-minute window. If administrative access is needed, sign in as `admin` with the generated GRAFANA_PASSWORD in the bookstore-credentials Secret. Keep the password out of screenshots.
+The first run sends one HTTP 503 for every two successful catalogue requests via Pod loopback. The test route rejects non-loopback calls and Nginx blocks it. Observe [Pending](evidence/20-alert-pending.png), [Firing](evidence/21-alert-firing.png), then [Normal](evidence/23-alert-recovered.png) as the errors leave the five-minute window. If administrative access is needed, sign in as `admin` with the generated GRAFANA_PASSWORD in the bookstore-credentials Secret. Keep the password out of screenshots.
 
 ### Submission evidence
 
-The [evidence directory](evidence/) contains numbered browser screenshots and screenshots of command output, with the corresponding transcripts and API results. Measurements change between scrapes. One HTTP 500 occurred during the PostgreSQL replacement test. HTTP 503 responses came from the controlled test. The original [Set A requirements](docs/assignment.md) are preserved separately.
+The [alert history](evidence/23c-alert-history.png) shows Pending at 09:54:20 IST (5.84%), Alerting at 09:56:20 (15.30%) and Normal at 10:01:50 (4.73%). The test produced 161 controlled 503 responses and 322 successful requests before switching to successful requests only.
+
+The [evidence directory](evidence/) contains numbered browser screenshots and screenshots of command output, with the corresponding transcripts and API results. The GitHub captures show the state of the submission when the PR was opened, before the recovery evidence was added. Measurements change between scrapes. One HTTP 500 occurred during the PostgreSQL replacement test. HTTP 503 responses came from the controlled test. The original [Set A requirements](docs/assignment.md) are preserved separately.
