@@ -113,4 +113,12 @@ The first run sends one HTTP 503 for every two successful catalogue requests via
 
 The [alert history](evidence/23c-alert-history.png) shows Pending at 09:54:20 IST (5.84%), Alerting at 09:56:20 (15.30%) and Normal at 10:01:50 (4.73%). The test produced 161 controlled 503 responses and 322 successful requests before switching to successful requests only.
 
-The [evidence directory](evidence/) contains numbered browser screenshots and screenshots of command output, with the corresponding transcripts and API results. The GitHub captures show the state of the submission when the PR was opened, before the recovery evidence was added. Measurements change between scrapes. One HTTP 500 occurred during the PostgreSQL replacement test. HTTP 503 responses came from the controlled test. The original [Set A requirements](docs/assignment.md) are preserved separately.
+The [evidence directory](evidence/) contains direct captures of Docker Desktop, Docker Hub, GitHub, the bookstore, Prometheus, Grafana, JupyterLab and Playwright Trace Viewer. The [image checksums](evidence/SHA256SUMS) cover the numbered screenshots. The text files contain earlier command output or extracts for reference.
+
+- [Local image IDs](evidence/02-docker-desktop.jpg) match the published Docker Hub tags and [running Pod image digests](evidence/02d-image-digests.png).
+- The [executed notebooks](evidence/notebooks/) record the actual kubectl, PostgreSQL and HTTP checks while the cluster was running. To reproduce them, point KUBECONFIG at the running Kind cluster, open them with a Python kernel in JupyterLab on Windows and run the cells. The HTTP test creates a demo order.
+- [Browser network activity](evidence/10b-api-tests.png) shows GET books returning 200 and POST orders returning 201. The [response](evidence/10e-orders-response.png) contains ORD-0003. The [separate API check](evidence/10h-api-checks.png) created ORD-0004 and received 400 for an empty list.
+- The GitHub PR screenshots show the submission at the time it was opened. Later commits add verification evidence to the same PR.
+
+Measurements change between scrapes. One HTTP 500 occurred during the PostgreSQL replacement test. HTTP 503 responses came from the controlled test. The original [Set A requirements](docs/assignment.md) are preserved separately.
+

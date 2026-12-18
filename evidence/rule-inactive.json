@@ -23,7 +23,7 @@
         "summary": "More than 5% of bookstore requests failed for two minutes."
       },
       "state": "Normal",
-      "activeAt": "2026-12-18T04:23:20Z",
+      "activeAt": "2026-12-18T04:31:50Z",
       "value": ""
     }
   ],
@@ -41,8 +41,8 @@
   },
   "health": "ok",
   "type": "alerting",
-  "lastEvaluation": "2026-12-18T04:23:50Z",
-  "evaluationTime": 0.009293647,
+  "lastEvaluation": "2026-12-18T04:33:00Z",
+  "evaluationTime": 1.431288709,
   "isPaused": false,
   "provenance": "file"
 }
